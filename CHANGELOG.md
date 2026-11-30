@@ -2,6 +2,13 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.2.1] - 2026-11-30
+
+### 变化
+
+- 适配 MoonBit 1.0.0-rc1：PNG 编码器改用 `Buffer::write_bytesview`（`write_bytes` 已弃用）。功能和输出都没有变化。
+- CI 和 GitHub Pages 的工具链固定为 moonc 1.0.0-rc1+3c0520448；README 写明需要 moonc 不低于 1.0.0-rc1。
+
 ## [0.2.0] - 2026-11-25
 
 这一版加上了声音、MMC3（mapper 4）和在线试玩：
@@ -85,5 +92,6 @@
 - 测试 ROM：69 个中 68 个通过。未通过的是 2005 年版本的 `vbl_clear_time`。
 - Holy Mapperel：8 个 ROM 全部报告 0000。
 
+[0.2.1]: https://github.com/sayoi7799/moon_nes/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/sayoi7799/moon_nes/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/sayoi7799/moon_nes/releases/tag/v0.1.0

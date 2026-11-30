@@ -190,7 +190,7 @@ moon run src/examples/basic
 
 ## 如何运行
 
-需要 MoonBit 工具链（开发时使用 moon 0.1.20261117 / moonc v0.10.21，CI 固定为同一版本）。
+需要 MoonBit 工具链，moonc 不低于 1.0.0-rc1（开发时使用 moon 0.1.20261126 / moonc v1.0.0-rc1，CI 和 Pages 固定为同一版本）。
 
 ```bash
 # 下载社区测试 ROM（不随仓库分发）
