@@ -51,9 +51,9 @@ fn write_chunk(buf : Buffer, kind : String, data : Bytes) -> Unit {
   for c in kind {
     body.write_byte(c.to_int().to_byte())
   }
-  body.write_bytes(data)
+  body.write_bytesview(data[:])
   let typed = body.to_bytes()
-  buf.write_bytes(typed)
+  buf.write_bytesview(typed[:])
   write_u32(buf, crc32(typed))
 }
 
@@ -222,7 +222,7 @@ pub fn encode_rgb(
     ihdr.write_byte(b.to_byte())
   }
   let out = Buffer()
-  out.write_bytes(b"\x89PNG\r\n\x1a\n")
+  out.write_bytesview(b"\x89PNG\r\n\x1a\n"[:])
   write_chunk(out, "IHDR", ihdr.to_bytes())
   write_chunk(out, "IDAT", zlib_fixed(raw.to_bytes(), [3, width * 3 + 1]))
   write_chunk(out, "IEND", b"")
