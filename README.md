@@ -16,7 +16,7 @@ NES 的硬件行为有完整的公开文档（[NESdev Wiki](https://www.nesdev.o
 
 | 部分 | 内容 |
 |---|---|
-| 卡带 | iNES 解析、NES 2.0 头识别（12 位映射器号、子映射器、指数形式的 ROM 大小、RAM 大小字段）、trainer、兼容 "DiskDude!" 脏头；非法或截断的文件返回 `RomError`，不会崩溃 |
+| 卡带 | iNES 解析、NES 2.0 头识别（12 位映射器号、子映射器、指数形式的 ROM 大小、RAM 大小字段）、trainer（载入 PRG RAM 的 `$7000-$71FF`）、兼容 "DiskDude!" 脏头；非法或截断的文件返回 `RomError`，不会崩溃 |
 | CPU | 2A03（6502，无十进制模式）：151 条官方指令和常见非官方指令（LAX、SAX、DCP、ISB、SLO、RLA、SRE、RRA、ANC、ALR、ARR、AXS、LAS、SHA/SHX/SHY/TAS、各类 NOP、JAM）；每个周期一次总线访问，包括 dummy read/write；NMI 边沿检测、IRQ 电平触发、在倒数第二个周期采样中断、BRK/IRQ 被 NMI 劫持、同页跳转分支少采样一次 |
 | PPU | 逐点推进（262 行 × 341 点）；背景取数流水线和 16 位移位寄存器；loopy v/t/x/w 滚动；精灵求值（含溢出标志的斜向扫描 bug 和置位时刻）；8 个精灵槽在第 257–320 点按实机时刻取图案，空槽读 tile $FF，预渲染行也取；精灵 0 碰撞、优先级、左 8 像素裁剪、8×16 精灵；VBlank/NMI 时序及 `$2002` 读取抑制；奇数帧跳点；`$2007` 读缓冲；调色板镜像；开路总线衰减 |
 | 映射器 | 0 NROM、1 MMC1（SxROM/SNROM/SUROM，5 位串行移位寄存器，忽略相邻周期的连续写，MMC1B 的 PRG RAM 禁用）、2 UxROM、3 CNROM、4 MMC3（TxROM：8 KiB PRG 和 1/2 KiB CHR bank、A12 反转、H/V 镜像、四屏幕卡带、`$A001` 的 PRG RAM 开关和写保护；扫描线 IRQ 按 PPU A12 的上升沿计数，A12 需先保持低电平 9 个点；NES 2.0 子映射器 4 按 MMC3A 的 IRQ 规则） |
@@ -32,7 +32,7 @@ NES 的硬件行为有完整的公开文档（[NESdev Wiki](https://www.nesdev.o
 
 ## 测试结果
 
-`moon test` 在 js、wasm-gc、native 三个后端都通过（98 个测试）。下面的结果由 `moon run src/cmd/testroms` 生成，**121 个 ROM 中 113 个通过**，另外 nestest 的 8991 行全部一致：
+`moon test` 在 js、wasm-gc、native 三个后端都通过（101 个测试）。下面的结果由 `moon run src/cmd/testroms` 生成，**121 个 ROM 中 113 个通过**，另外 nestest 的 8991 行全部一致：
 
 | 部分 | 通过 / 总数 | 没通过的 |
 |---|---|---|

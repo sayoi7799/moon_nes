@@ -2,6 +2,12 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [未发布]
+
+### 修复
+
+- 带 trainer 的卡带：trainer 的 512 字节虽然被解析，但没有放进 PRG RAM，程序从 `$7000-$71FF` 读到的全是 0。现在载入时复制到 `$7000`；NES 2.0 头声明的 PRG RAM 不足 8 KiB 时也会分配到 8 KiB，保证放得下。（#13）
+
 ## [0.2.1] - 2026-11-30
 
 ### 变化
@@ -92,6 +98,7 @@
 - 测试 ROM：69 个中 68 个通过。未通过的是 2005 年版本的 `vbl_clear_time`。
 - Holy Mapperel：8 个 ROM 全部报告 0000。
 
+[未发布]: https://github.com/sayoi7799/moon_nes/compare/v0.2.1...HEAD
 [0.2.1]: https://github.com/sayoi7799/moon_nes/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/sayoi7799/moon_nes/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/sayoi7799/moon_nes/releases/tag/v0.1.0
