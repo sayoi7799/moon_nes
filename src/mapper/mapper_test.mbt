@@ -167,3 +167,71 @@ test "MMC1 reset bit and consecutive-cycle writes" {
   m.cpu_write(0xE000, 0, 69L)
   assert_eq(m.cpu_read(0x8000), 1)
 }
+
+///|
+/// Trainer byte `i`; never 0, so an unloaded trainer is easy to spot.
+fn trainer_byte(i : Int32) -> Int32 {
+  ((i * 7 + 3) & 0xFF) | 0x01
+}
+
+///|
+/// NROM-128 with a 512-byte trainer. `nes2_prg_ram` >= 0 makes it a NES 2.0
+/// image declaring that PRG RAM shift count (size = 64 << n).
+fn rom_with_trainer(nes2_prg_ram~ : Int32 = -1) -> Bytes {
+  let nes2 = nes2_prg_ram >= 0
+  let header = [
+    0x4E,
+    0x45,
+    0x53,
+    0x1A,
+    1,
+    1,
+    0x04, // trainer present
+    if nes2 {
+      0x08
+    } else {
+      0
+    },
+    0,
+    0,
+    if nes2 {
+      nes2_prg_ram
+    } else {
+      0
+    },
+  ]
+  Bytes::makei(16 + 512 + 0x4000 + 0x2000, i => {
+    if i < 16 {
+      header.get(i).unwrap_or(0).to_byte()
+    } else if i < 16 + 512 {
+      trainer_byte(i - 16).to_byte()
+    } else {
+      b'\x00'
+    }
+  })
+}
+
+///|
+test "the trainer is loaded at $7000-$71FF" {
+  let m = @mapper.create(@cartridge.parse(rom_with_trainer())) catch {
+    e => abort(e.message())
+  }
+  for i in [0, 1, 0x100, 0x1FF] {
+    assert_eq(m.cpu_read(0x7000 + i), trainer_byte(i))
+  }
+  assert_eq(m.cpu_read(0x6FFF), 0)
+  assert_eq(m.cpu_read(0x7200), 0)
+  // It is ordinary PRG RAM: the program may overwrite it.
+  m.cpu_write(0x7000, 0x5A, 0L)
+  assert_eq(m.cpu_read(0x7000), 0x5A)
+}
+
+///|
+test "the trainer fits even when NES 2.0 declares a small PRG RAM" {
+  // Shift count 5: 64 << 5 = 2 KiB, smaller than $7000-$71FF needs.
+  let cart = @cartridge.parse(rom_with_trainer(nes2_prg_ram=5))
+  assert_eq(cart.prg_ram_size, 2048)
+  let m = @mapper.create(cart) catch { e => abort(e.message()) }
+  assert_eq(m.cpu_read(0x7000), trainer_byte(0))
+  assert_eq(m.cpu_read(0x71FF), trainer_byte(0x1FF))
+}

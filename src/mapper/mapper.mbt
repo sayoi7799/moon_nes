@@ -61,13 +61,21 @@ priv struct Memory {
 
 ///|
 fn Memory::new(cart : @cartridge.Cartridge) -> Memory {
-  let ram_size = if cart.prg_ram_size > 0 { cart.prg_ram_size } else { 8192 }
-  {
-    prg: cart.prg_rom,
-    chr: cart.chr,
-    chr_writable: cart.chr_is_ram,
-    prg_ram: FixedArray::make(ram_size, b'\x00'),
+  let declared = if cart.prg_ram_size > 0 { cart.prg_ram_size } else { 8192 }
+  // A trainer lives in PRG RAM at $7000-$71FF, so the RAM must reach that
+  // far even if a NES 2.0 header declares less.
+  let ram_size = if cart.trainer is Some(_) && declared < 8192 {
+    8192
+  } else {
+    declared
   }
+  let prg_ram = FixedArray::make(ram_size, b'\x00')
+  if cart.trainer is Some(trainer) {
+    for i, b in trainer {
+      prg_ram[0x1000 + i] = b
+    }
+  }
+  { prg: cart.prg_rom, chr: cart.chr, chr_writable: cart.chr_is_ram, prg_ram, }
 }
 
 ///|
