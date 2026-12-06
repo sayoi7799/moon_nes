@@ -80,3 +80,32 @@ test "a minimal NROM image boots and runs frames" {
   nes.write_rgba(rgba)
   assert_eq(rgba[3], b'\xFF')
 }
+
+///|
+test "a program can run the trainer code it expects at $7000" {
+  // Reset -> $C000: JMP $7000. The trainer stores $42 in $00 and loops.
+  let trainer = [0xA9, 0x42, 0x85, 0x00, 0x4C, 0x04, 0x70]
+  let data = header(1, 1, 0x04, 0x00)
+  let prg = 16 + 512
+  let image = Bytes::makei(data.length() + 512, i => {
+    if i < 16 {
+      data[i]
+    } else if i < prg {
+      trainer.get(i - 16).unwrap_or(0).to_byte()
+    } else if i == prg {
+      b'\x4C' // $C000: JMP $7000
+    } else if i == prg + 2 {
+      b'\x70'
+    } else if i == prg + 0x3FFD {
+      b'\xC0' // reset vector $C000 (16 KiB mirrored, offset $3FFC)
+    } else {
+      b'\x00'
+    }
+  })
+  let nes = @nes.Nes::load_rom(image)
+  for _ in 0..<3 {
+    nes.run_frame()
+  }
+  assert_eq(nes.peek(0x00), 0x42)
+  assert_eq(nes.cpu.pc & 0xFFF0, 0x7000)
+}
