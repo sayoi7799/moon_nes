@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "sayoi7799/moon_nes/apu"
 
 // Values
@@ -7,9 +7,7 @@ pub const CPU_CLOCK : Double = 1789773.0
 // Errors
 
 // Types and methods
-pub struct Apu {
-  // private fields
-}
+type Apu
 pub fn Apu::dmc_dma_address(Self) -> Int32
 pub fn Apu::dmc_dma_fill(Self, Int32) -> Unit
 pub fn Apu::dmc_dma_pending(Self) -> Bool

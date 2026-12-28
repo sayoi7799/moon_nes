@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "sayoi7799/moon_nes/bus"
 
 import {
@@ -26,9 +26,7 @@ pub struct Bus {
 pub fn Bus::new(&@mapper.Mapper) -> Self
 pub impl @cpu.CpuBus for Bus
 
-pub struct Controller {
-  // private fields
-}
+type Controller
 pub fn Controller::new() -> Self
 pub fn Controller::set_buttons(Self, Int32) -> Unit
 

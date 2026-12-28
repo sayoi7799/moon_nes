@@ -13,28 +13,28 @@ let length_table : FixedArray[Int32] = [
 ]
 
 ///|
-pub struct Apu {
+struct Apu {
   /// Remaining length of pulse 1, pulse 2, triangle and noise.
-  priv length : FixedArray[Int32]
-  priv halt : FixedArray[Bool]
-  priv enabled : FixedArray[Bool]
-  priv mut five_step : Bool
-  priv mut irq_inhibit : Bool
-  priv mut frame_irq : Bool
+  length : FixedArray[Int32]
+  halt : FixedArray[Bool]
+  enabled : FixedArray[Bool]
+  mut five_step : Bool
+  mut irq_inhibit : Bool
+  mut frame_irq : Bool
   /// CPU cycles since the frame sequencer was last reset.
-  priv mut counter : Int32
+  mut counter : Int32
   /// Cycles until a pending $4017 write takes effect, or -1.
-  priv mut reset_delay : Int32
-  priv mut pending_mode : Int32
+  mut reset_delay : Int32
+  mut pending_mode : Int32
   /// Last value written to $4017, rewritten on reset.
-  priv mut last_4017 : Int32
-  priv mut cycle_parity : Bool
-  priv pulse1 : Pulse
-  priv pulse2 : Pulse
-  priv triangle : Triangle
-  priv noise : Noise
-  priv dmc : Dmc
-  priv resampler : Resampler
+  mut last_4017 : Int32
+  mut cycle_parity : Bool
+  pulse1 : Pulse
+  pulse2 : Pulse
+  triangle : Triangle
+  noise : Noise
+  dmc : Dmc
+  resampler : Resampler
 }
 
 ///|
