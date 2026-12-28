@@ -10,11 +10,11 @@ priv enum Fixup {
 }
 
 ///|
-pub struct Asm {
-  priv origin : Int32
-  priv code : Array[Int32]
-  priv labels : Map[String, Int32]
-  priv fixups : Array[Fixup]
+struct Asm {
+  origin : Int32
+  code : Array[Int32]
+  labels : Map[String, Int32]
+  fixups : Array[Fixup]
 }
 
 ///|

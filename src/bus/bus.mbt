@@ -11,10 +11,10 @@
 ///|
 /// Standard controller: an 8-bit shift register loaded while strobe is high.
 /// Bit order: A, B, Select, Start, Up, Down, Left, Right.
-pub struct Controller {
-  priv mut buttons : Int32
-  priv mut shift : Int32
-  priv mut strobe : Bool
+struct Controller {
+  mut buttons : Int32
+  mut shift : Int32
+  mut strobe : Bool
 }
 
 ///|

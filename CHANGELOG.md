@@ -2,6 +2,13 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [0.2.3] - 2026-12-28
+
+### 变化
+
+- 适配 MoonBit 1.0.0-rc3：`Apu`、`Asm`、`Controller` 改为抽象类型，去掉多余的 `pub` 和 `priv`。它们的字段原本就不公开，使用方式不变。
+- CI 和 GitHub Pages 的工具链固定为 moonc 1.0.0-rc3+59b6157b9；README 写明需要 moonc 不低于 1.0.0-rc3。
+
 ## [0.2.2] - 2026-12-07
 
 ### 修复
@@ -98,6 +105,7 @@
 - 测试 ROM：69 个中 68 个通过。未通过的是 2005 年版本的 `vbl_clear_time`。
 - Holy Mapperel：8 个 ROM 全部报告 0000。
 
+[0.2.3]: https://github.com/sayoi7799/moon_nes/compare/v0.2.2...v0.2.3
 [0.2.2]: https://github.com/sayoi7799/moon_nes/compare/v0.2.1...v0.2.2
 [0.2.1]: https://github.com/sayoi7799/moon_nes/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/sayoi7799/moon_nes/compare/v0.1.0...v0.2.0
